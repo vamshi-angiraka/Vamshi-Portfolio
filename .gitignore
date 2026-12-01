@@ -1,0 +1,14 @@
+# Environment & secrets
+.env
+server/.env
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Vercel local state
+.vercel
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

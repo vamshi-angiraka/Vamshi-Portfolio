@@ -1,0 +1,6 @@
+server/
+README.md
+.git/
+.gitignore
+**/__pycache__/
+*.pyc
