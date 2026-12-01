@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Vamshi Angiraka — Full-Stack Developer | Aspiring AI & Machine Learning Engineer. Builder of TrustShare (secure file sharing), Campus Circle (student marketplace), ProView AI and ML-powered systems. Final-year B.Tech CSE (AI & ML).">
+<meta name="author" content="Vamshi Angiraka">
+<meta name="theme-color" content="#080808">
+<script>try{var t=localStorage.getItem('va-theme');if(t){document.documentElement.setAttribute('data-theme',t)}}catch(e){}</script>
+<title>Vamshi Angiraka — Full-Stack Developer | AI &amp; ML Engineer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338e1ff'/%3E%3Cstop offset='.55' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23f3c969'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%2305050e'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='13' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-style='italic' font-size='26' fill='url(%23g)' text-anchor='middle'%3EVA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="neural" aria-hidden="true"></canvas>
+<div class="noise" aria-hidden="true"></div>
+<div id="cursor-dot" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav id="nav" aria-label="Primary navigation">
+  <div class="nav-inner">
+    <a class="logo" href="#home" aria-label="Vamshi Angiraka — home">
+      <svg class="logo-badge" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5D3AF"/><stop offset=".55" stop-color="#C5A46D"/><stop offset="1" stop-color="#E5D3AF"/></linearGradient></defs>
+        <rect x="3" y="3" width="58" height="58" rx="16" stroke="url(#lg)" stroke-width="2.6" fill="rgba(197,164,109,.08)"/>
+        <text x="32" y="41.5" font-family="Georgia,serif" font-style="italic" font-size="23" fill="url(#lg)" text-anchor="middle">VA</text>
+      </svg>
+      <span class="logo-type"><b>VAMSHI ANGIRAKA</b><span>AI &nbsp;/&nbsp; ML</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#internships">Internships</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.2A8.5 8.5 0 0 1 10.8 3a7.5 7.5 0 1 0 10.2 10.2z"/></svg>
+    </button>
+    <a class="btn btn-primary btn-sm magnetic resume-dl" data-href="resumeUrl" data-download="resumeFileName" rel="noopener">Resume
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div id="mobile-menu" aria-hidden="true">
+  <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#internships">Internships</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+</div>
+
+<main>
+<!-- ═══════════════ HERO ═══════════════ -->
+<header class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="badge"><span class="pulse"></span>Open to opportunities</span>
+      <p class="hero-hello">Hello, I'm</p>
+      <h1 class="hero-name"><span class="row row-outline">VAMSHI</span><span class="row row-grad">ANGIRAKA</span></h1>
+      <div class="hero-role"><span id="typed">Full-Stack Developer | Aspiring AI &amp; Machine Learning Engineer</span><span class="caret" aria-hidden="true"></span></div>
+      <p class="hero-desc">Final-year B.Tech CSE (AI &amp; ML) student building <b>full-stack, user-focused applications</b> and intelligent systems — from <b>TrustShare</b>, a security-first file-sharing platform, to <b>Campus Circle</b> and ML-driven demand prediction.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg magnetic" href="#contact">Contact Me
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-ghost btn-lg magnetic resume-dl" data-href="resumeUrl" data-download="resumeFileName" rel="noopener">Download Resume
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="socials" aria-label="Social profiles">
+        <a class="soc" data-href="socials.github" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.13-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.78 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.41-2.7 5.38-5.27 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .3.21.67.8.55A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+        <a class="soc" data-href="socials.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM4.5 9h1v12h-1zM9.5 9h.95v1.7h.02c.13-.25.46-.86 1.5-.86 1.6 0 2.96 1.05 2.96 3.3V21h-1v-7.6c0-1.9-.68-3.05-2.05-3.05-1.3 0-2.1.9-2.1 2.9V21h-1.28z"/></svg></a>
+        <a class="soc" data-href="socials.x" target="_blank" rel="noopener" aria-label="X (Twitter) profile"><svg viewBox="0 0 24 24"><path d="M4 3h4.6l6.1 8.9L20.6 3H23l-7.6 10.1L23.4 21h-4.6l-6.4-9.2L3 21H.6l8.1-10.6L.6 3z" transform="translate(.5 0) scale(.92)"/></svg></a>
+        <a class="soc" data-href="socials.instagram" target="_blank" rel="noopener" aria-label="Instagram profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.8" cy="6.2" r="1.35" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+      <div class="stats-bar" aria-label="Key metrics">
+        <div class="stat"><div class="stat-num"><span class="counter" data-target="7" data-decimals="0">0</span>+</div><div class="stat-lbl">Projects Built</div></div>
+        <div class="stat"><div class="stat-num"><span class="counter" data-target="4" data-decimals="0">0</span></div><div class="stat-lbl">Internships</div></div>
+        <div class="stat"><div class="stat-num"><span class="counter" data-target="6" data-decimals="0">0</span></div><div class="stat-lbl">Certifications</div></div>
+        <div class="stat"><div class="stat-num"><span class="counter" data-target="87.9" data-decimals="1">0</span>%</div><div class="stat-lbl">B.Tech Score</div></div>
+      </div>
+    </div>
+
+    <div class="portrait-wrap">
+      <div class="portrait" id="portrait" data-tilt data-tilt-max="14">
+        <div class="portrait-frame">
+          <div class="portrait-inner">
+            <div class="portrait-scan"></div>
+            <img src="assets/images/portrait.webp" alt="Portrait of Vamshi Angiraka" width="360" height="500">
+          </div>
+        </div>
+        <div class="float-chip fc-1"><span class="dot"></span><span>AI &amp; ML<small>SPECIALIZATION</small></span></div>
+        <div class="float-chip fc-2"><span class="dot"></span><span>Deep Learning<small>YOLO · CNNs</small></span></div>
+        <div class="float-chip fc-3"><span class="dot"></span><span>Data Analytics<small>SQL · POWER BI</small></span></div>
+        <div class="float-chip fc-4"><span class="dot"></span><span>Open to Work<small>INTERN / FULL-TIME</small></span></div>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#about" aria-hidden="true"><span class="mouse"></span>Scroll</a>
+</header>
+
+<!-- ═══════════════ ABOUT / TERMINAL ═══════════════ -->
+<section id="about" aria-label="About">
+  <div class="container">
+    <p class="kicker reveal">01 — Whoami</p>
+    <h2 class="section-title reveal">An engineer's mind,<br>an <em>analyst's eye.</em></h2>
+    <div class="about-grid">
+      <div class="terminal reveal" id="terminal" aria-label="Interactive terminal summary">
+        <div class="term-bar"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span><span class="term-title">vamshi@portfolio — zsh</span></div>
+        <pre class="term-body"><code id="term-output"></code><span class="term-caret" id="term-caret">▊</span></pre>
+      </div>
+      <div class="fact-grid">
+        <div class="fact-card reveal" style="--d:.05s"><span class="fact-k">Location</span><span class="fact-v"><span data-bind="location"></span></span></div>
+        <div class="fact-card reveal" style="--d:.12s"><span class="fact-k">Education</span><span class="fact-v">B.Tech CSE (AI &amp; ML) · 2023–Present</span></div>
+        <div class="fact-card reveal" style="--d:.19s"><span class="fact-k">Focus</span><span class="fact-v">Full-Stack · AI/ML · Data Analytics</span></div>
+        <div class="fact-card reveal" style="--d:.26s"><span class="fact-k">Languages</span><span class="fact-v">Telugu · English · Hindi</span></div>
+        <div class="fact-card reveal" style="--d:.33s"><span class="fact-k">Availability</span><span class="fact-v ok">Open to internships &amp; full-time roles</span></div>
+        <div class="fact-card reveal" style="--d:.4s"><span class="fact-k">Resume</span><span class="fact-v"><a class="resume-dl" data-href="resumeUrl" data-download="resumeFileName">Vamshi-Resume.pdf ↗</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SKILLS ═══════════════ -->
+<section id="skills" aria-label="Technical skills"><div class="container">
+<p class="kicker reveal">02 — Technical Arsenal</p><h2 class="section-title reveal">Tools of the <em>craft.</em></h2>
+<p class="section-sub reveal">A toolkit built through coursework, hands-on internships and shipped projects.</p>
+<div class="constellation reveal"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="const-center"><b>VA</b><span>Vamshi</span><small>Developer Stack</small></div>
+<div class="const-node n1" tabindex="0" data-domain="Frontend">Frontend</div><div class="const-node n2" tabindex="0" data-domain="Programming">Programming</div><div class="const-node n3" tabindex="0" data-domain="Backend">Backend</div><div class="const-node n4" tabindex="0" data-domain="Database">Database</div><div class="const-node n5" tabindex="0" data-domain="AI & ML">AI &amp; ML</div><div class="const-node n6" tabindex="0" data-domain="Tools">Tools</div><div class="const-node n7" tabindex="0" data-domain="Analytics">Analytics</div><div class="const-node n8" tabindex="0" data-domain="Core Concepts">Core Concepts</div></div>
+<div class="const-info" aria-live="polite"><strong>Explore the stack</strong><span> Select a node to explore the technologies in each domain.</span></div><div class="skills-grid premium-skills"><article class="skill-card reveal tech-card"><span class="skill-num">01</span><h3>Frontend</h3><p class="tech-desc">React · Next.js · JavaScript · TypeScript · HTML · CSS</p><div class="chip-row"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">HTML</span><span class="chip">CSS</span></div></article><article class="skill-card reveal tech-card"><span class="skill-num">02</span><h3>Programming Languages</h3><p class="tech-desc">C · Python · JavaScript · TypeScript</p><div class="chip-row"><span class="chip">C</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span></div></article><article class="skill-card reveal tech-card"><span class="skill-num">03</span><h3>Backend</h3><p class="tech-desc">FastAPI</p><div class="chip-row"><span class="chip">FastAPI</span></div></article><article class="skill-card reveal tech-card"><span class="skill-num">04</span><h3>Database</h3><p class="tech-desc">PostgreSQL · SQL · MongoDB</p><div class="chip-row"><span class="chip">PostgreSQL</span><span class="chip">SQL</span><span class="chip">MongoDB</span></div></article><article class="skill-card reveal tech-card"><span class="skill-num">05</span><h3>Data Science & AI/ML</h3><p class="tech-desc">Pandas · NumPy · Matplotlib · Seaborn · Scikit-learn</p><div class="chip-row"><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Scikit-learn</span></div></article><article class="skill-card reveal tech-card"><span class="skill-num">06</span><h3>Tools & Analytics</h3><p class="tech-desc">Excel · Power BI · Tableau · Jupyter · Kaggle · Git</p><div class="chip-row"><span class="chip">Excel</span><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Jupyter</span><span class="chip">Kaggle</span><span class="chip">Git</span></div></article><article class="skill-card reveal tech-card"><span class="skill-num">07</span><h3>Core Concepts</h3><p class="tech-desc">Machine Learning · Data Analytics · EDA · Data Cleaning · Data Visualization · Statistics · Data Structures</p><div class="chip-row"><span class="chip">Machine Learning</span><span class="chip">Data Analytics</span><span class="chip">EDA</span><span class="chip">Data Cleaning</span><span class="chip">Data Visualization</span><span class="chip">Statistics</span><span class="chip">Data Structures</span></div></article></div></div></section>
+
+<!-- ═══════════════ EXPERIENCE ═══════════════ -->
+<section id="internships" class="section-centered" aria-label="Internships and experience">
+  <div class="container">
+    <p class="kicker reveal">03 — Experience &amp; Internships</p>
+    <h2 class="section-title reveal">Where theory met <em>production.</em></h2>
+    <p class="section-sub reveal" style="--d:.08s">Four shipped internships across full-stack development, applied AI/ML, data analytics and communication — bridged from classroom to real-world delivery.</p>
+
+    <div class="timeline" style="margin-top:3rem">
+
+      <div class="tl-item reveal" style="--d:.02s">
+        <div class="tl-node" aria-hidden="true"></div>
+        <article class="tl-card" data-tilt data-tilt-max="5">
+          <div class="tl-top">
+            <div class="tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M6.5 9.5l3 3-3 3M12 15h5.5"/></svg></div>
+            <div><h3>Infosys Springboard</h3><p class="tl-org">Python Full Stack Development Intern · Virtual Internship – 7th Edition</p></div>
+            <div class="tmeta"><span class="tl-date">JUN – OCT 2026</span><span class="status-done"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Completed</span></div>
+          </div>
+          <p class="tl-desc">Completed the Infosys Springboard Python Full Stack Virtual Internship (7th Edition), gaining practical exposure to full-stack application development and Python-based programming. The program strengthened my understanding of software development concepts, application architecture, backend development and the process of building functional web applications — improving technical problem-solving and how the components of a software application work together.</p>
+          <ul class="tl-list">
+            <li>Successfully completed the Infosys Springboard Virtual Internship – 7th Edition</li>
+            <li>Gained practical exposure to Python Full Stack Development</li>
+            <li>Strengthened understanding of frontend and backend application development</li>
+            <li>Improved programming, logical thinking and problem-solving skills</li>
+            <li>Developed a better understanding of application development workflows</li>
+            <li>Received the internship completion certificate in October 2026</li>
+          </ul>
+          <div class="tl-tags"><span class="chip">Python</span><span class="chip">Full-Stack Development</span><span class="chip">Software Development</span><span class="chip">Backend Development</span><span class="chip">Web Applications</span><span class="chip">Problem Solving</span></div>
+        </article>
+      </div>
+
+      <div class="tl-item reveal" style="--d:.08s">
+        <div class="tl-node" aria-hidden="true"></div>
+        <article class="tl-card" data-tilt data-tilt-max="5">
+          <div class="tl-top">
+            <div class="tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="18.5" cy="12" r="2.2"/><path d="M7.4 10.8l2.7-2.5M7.4 13.2l2.7 2.5M13.9 7.3l3.1 2.6M13.9 16.7l3.1-2.6"/></svg></div>
+            <div><h3>Data Vidwan</h3><p class="tl-org">AI/ML Project Trainee</p><p class="tl-project">Project · Public Transport Demand Prediction</p></div>
+            <div class="tmeta"><span class="tl-date">JUN – SEP 2026</span><span class="status-done"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Completed</span></div>
+          </div>
+          <p class="tl-desc">Completed an AI/ML internship at Data Vidwan as an AI/ML Project Trainee, working on a project titled Public Transport Demand Prediction. The internship provided practical exposure to applying Artificial Intelligence and Machine Learning concepts to a real-world transportation problem — focused on understanding public transportation demand and exploring how data-driven prediction techniques can support better transportation planning and decision-making.</p>
+          <ul class="tl-list">
+            <li>Worked on the Public Transport Demand Prediction project</li>
+            <li>Applied AI &amp; ML concepts in a project-based environment</li>
+            <li>Explored data-driven approaches to understand transportation demand</li>
+            <li>Gained practical exposure to an applied AI/ML project workflow</li>
+            <li>Strengthened analytical thinking and technical problem-solving skills</li>
+            <li>Developed an understanding of real-world machine learning applications</li>
+          </ul>
+          <div class="tl-tags"><span class="chip">Artificial Intelligence</span><span class="chip">Machine Learning</span><span class="chip">Predictive Analytics</span><span class="chip">Data Analysis</span><span class="chip">Demand Prediction</span><span class="chip">Problem Solving</span></div>
+        </article>
+      </div>
+      <div class="tl-item reveal" style="--d:.15s">
+        <div class="tl-node" aria-hidden="true"></div>
+        <article class="tl-card" data-tilt data-tilt-max="5">
+          <div class="tl-top">
+            <div class="tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div>
+            <div><h3>Unessa Foundation</h3><p class="tl-org">Data Analytics Intern · via Internshala</p></div>
+            <div class="tmeta"><span class="tl-date">APR 2026</span><span class="status-done"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Completed</span></div>
+          </div>
+          <p class="tl-desc">Hands-on exposure to data analysis, interpretation and visualization workflows — turning raw datasets into structured, decision-ready insights.</p>
+          <ul class="tl-list">
+            <li>Analyzed datasets to extract meaningful insights and trends</li>
+            <li>Built skills in data cleaning, processing and visualization</li>
+            <li>Applied analytical thinking to data-driven decision-making</li>
+            <li>Applied tooling used in real analytics workflows end-to-end</li>
+            <li>Presented findings in a clear, structured manner</li>
+          </ul>
+          <div class="tl-tags"><span class="chip">Data Analytics</span><span class="chip">Data Cleaning</span><span class="chip">Visualization</span><span class="chip">Excel</span><span class="chip">Power BI</span></div>
+          <span class="tl-id">CERT ID · dc85g0r1hj_</span>
+        </article>
+      <div class="tl-item reveal" style="--d:.05s">
+        <div class="tl-node" aria-hidden="true"></div>
+        <article class="tl-card" data-tilt data-tilt-max="5">
+          <div class="tl-top">
+            <div class="tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L11 15l-4 1 1-4z"/></svg></div>
+            <div><h3>InAmigos Foundation</h3><p class="tl-org">Blog Writing Intern · via Internshala</p></div>
+            <div class="tmeta"><span class="tl-date">MAR 2026</span><span class="status-done"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Completed</span></div>
+          </div>
+          <p class="tl-desc">Completed a structured blog-writing internship gaining practical experience in content creation, research and digital communication — in a deadline-driven environment with content guidelines.</p>
+          <ul class="tl-list">
+            <li>Developed and published engaging blog content across diverse topics</li>
+            <li>Sharpened content writing, editing and storytelling craft</li>
+            <li>Research-driven, audience-focused article creation</li>
+            <li>Applied SEO fundamentals for reach and discoverability</li>
+            <li>Grew creativity, communication and time-management skills</li>
+          </ul>
+          <div class="tl-tags"><span class="chip">Content Writing</span><span class="chip">SEO</span><span class="chip">Research</span><span class="chip">Digital Communication</span></div>
+          <span class="tl-id">CERT ID · h8kjq8ej3hf</span>
+        </article>
+      </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ═══════════════ PROJECTS ═══════════════ -->
+<section id="projects" aria-label="Featured projects">
+  <div class="container">
+    <p class="kicker reveal">04 — Selected Work</p>
+    <h2 class="section-title reveal">Shipping <em>intelligence.</em></h2>
+    <p class="section-sub reveal" style="--d:.08s">Security-first platforms, campus marketplaces, ML systems and analytics dashboards — designed, built and shipped end to end.</p>
+
+
+    <div class="featured-duo">
+      <article class="fcard spot reveal" data-tilt data-tilt-max="6" style="--d:.05s" aria-label="TrustShare — Secure File Sharing System">
+        <div class="fcard-media"><span class="pcard-tag">Full-Stack · Security</span><img src="assets/images/trustshare.webp" alt="TrustShare dashboard concept — encrypted cloud storage with a glowing shield, protected file transfer channels and access control panels" width="1376" height="768" loading="lazy" decoding="async"></div>
+        <div class="fcard-body">
+          <p class="fcard-sub">Secure Role-Based File Sharing · AI-Powered Organization</p>
+          <h3>Secure File Sharing System (TrustShare)</h3>
+          <p>A full-stack secure file-sharing application designed to provide users with a reliable and protected environment for storing, managing and sharing files — JWT-based authentication, Role-Based Access Control, AES-256 encryption, temporary file-sharing links and audit logging, backed by AWS S3 cloud storage and an AI-powered Smart Folder for intelligent file organization.</p>
+          <p class="mini-label">Key Features</p>
+          <ul class="feat-list">
+            <li><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>JWT-based user authentication</span></li>
+            <li><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Role-Based Access Control (RBAC)</span></li>
+            <li><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>AES-256 encryption</span></li>
+            <li><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Temporary file-sharing links</span></li>
+            <li><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Activity &amp; audit logging</span></li>
+            <li><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>AWS S3 cloud storage integration</span></li>
+            <li><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>AI Smart Folder functionality</span></li>
+            <li><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Local embeddings fallback for intelligent file organization</span></li>
+          </ul>
+          <div class="tag-row"><span class="tag-x">React</span><span class="tag-x">Next.js</span><span class="tag-x">Python</span><span class="tag-x">FastAPI</span><span class="tag-x">PostgreSQL</span><span class="tag-x">JWT</span><span class="tag-x">RBAC</span><span class="tag-x">AES-256</span><span class="tag-x">AWS S3</span><span class="tag-x">AI Integration</span></div>
+          <div class="fcard-foot">
+            <span class="ok-note"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Production-ready build</span>
+            <span class="tag-x" style="color:var(--muted);border-color:var(--line);background:rgba(197,164,109,.08)">Security-first architecture</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="fcard spot reveal" data-tilt data-tilt-max="6" style="--d:.13s" aria-label="Campus Circle — Student Marketplace">
+        <div class="fcard-media"><span class="pcard-tag violet">Team Project · 5 Members</span><img src="assets/images/campus-circle.webp" alt="Campus Circle — students on a campus browsing a holographic marketplace of books, laptops, cameras, headphones and bicycles" width="1376" height="768" loading="lazy" decoding="async"></div>
+        <div class="fcard-body">
+          <p class="fcard-sub violet">Student Marketplace · Buy · Sell · Exchange · Rent</p>
+          <h3>Campus Circle — Student Marketplace</h3>
+          <p>A collaborative student marketplace platform developed by a five-member team, built to make buying, selling, exchanging and renting equipment easier within the student community — a convenient environment where students connect, discover products, and exchange or rent useful academic and personal equipment.</p>
+          <p class="mini-label">My Contributions</p>
+          <ul class="feat-list violet">
+            <li><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Contributed to the initial project prototype and UI planning</span></li>
+            <li><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Designed and developed the User Registration page</span></li>
+            <li><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Developed the User Login page</span></li>
+            <li><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Worked on authentication-related frontend components</span></li>
+            <li><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Collaborated with a five-member development team</span></li>
+            <li><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Contributed to development and integration of project features</span></li>
+          </ul>
+          <div class="tag-row"><span class="tag-x">Student Marketplace</span><span class="tag-x">UI/UX Design</span><span class="tag-x">Frontend Development</span><span class="tag-x">Registration</span><span class="tag-x">Login Authentication</span><span class="tag-x">Team Collaboration</span></div>
+          <div class="fcard-foot">
+            <span class="ok-note" style="color:var(--gold-soft)"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> 5-member development team</span>
+            <a class="gh-btn" data-href="repos.campusCircle" target="_blank" rel="noopener" aria-label="View Campus Circle on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.13-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.78 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.41-2.7 5.38-5.27 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .3.21.67.8.55A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- FEATURED — ProView AI -->
+      <a class="pcard spot featured span6 reveal" data-tilt data-tilt-max="6" style="--d:.05s" data-href="repos.proviewAi" target="_blank" rel="noopener" aria-label="ProView AI — view repository on GitHub">
+        <div class="pcard-media"><span class="pcard-tag gold">Flagship · Full-Stack AI</span><img src="assets/images/proview-ai.jpg" alt="ProView AI — AI interview training platform team session" loading="lazy"></div>
+        <div class="pcard-body">
+          <span class="feat-label">Featured Build</span>
+          <h3>ProView AI — AI Interview Training Platform</h3>
+          <p>A full-stack web application that helps candidates master interviews: aptitude tests, AI-powered mock interviews with real-time feedback, voice input &amp; text-to-speech, webcam-based confidence detection, AI-driven feedback reports and a performance dashboard with progress tracking.</p>
+          <div class="pcard-foot">
+            <span class="pcard-stack">React · Node.js · AI APIs · Web Speech · Computer Vision</span>
+            <span class="pcard-link">GITHUB <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+      </a>
+
+      <!-- UAV Road Damage -->
+      <a class="pcard spot span3 reveal" data-tilt data-tilt-max="8" style="--d:.1s" data-href="repos.roadDamage" target="_blank" rel="noopener" aria-label="Automated Road Damage Detection — view repository">
+        <div class="pcard-media"><span class="pcard-tag">Computer Vision</span><img src="assets/images/road-damage-uav.jpg" alt="UAV drone flying over roads for damage detection" loading="lazy"></div>
+        <div class="pcard-body">
+          <h3>Automated Road Damage Detection Using UAV Images &amp; DL</h3>
+          <p>YOLO-based deep learning system detecting cracks and potholes from drone aerial imagery — preprocessing, training and evaluation in Python. Automated road inspection for smarter infrastructure monitoring.</p>
+          <div class="pcard-foot"><span class="pcard-stack">Python · YOLO · OpenCV · Deep Learning</span><span class="pcard-link">GITHUB <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </div>
+      </a>
+
+      <!-- Sales Dashboard -->
+      <a class="pcard spot span3 reveal" data-tilt data-tilt-max="8" style="--d:.16s" data-href="repos.salesAnalysis" target="_blank" rel="noopener" aria-label="Sales Performance Analysis — view on GitHub">
+        <div class="pcard-media"><span class="pcard-tag">Data Analytics</span><img src="assets/images/sales-analytics.jpg" alt="Interactive sales analytics dashboard" loading="lazy"></div>
+        <div class="pcard-body">
+          <h3>Sales Performance Analysis &amp; Dashboard</h3>
+          <p>Analyzed 50,000+ sales records with Python and SQL to surface revenue trends — interactive Power BI dashboard with region, category and time filters; revenue, profit margin and monthly growth metrics.</p>
+          <div class="pcard-foot"><span class="pcard-stack">Python · SQL · Power BI · 50K+ Records</span><span class="pcard-link">GITHUB <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </div>
+      </a>
+
+      <!-- Twitter Bots -->
+      <a class="pcard spot span3 reveal" data-tilt data-tilt-max="8" style="--d:.1s" data-href="repos.twitterBots" target="_blank" rel="noopener" aria-label="Detecting Malicious Twitter Bots — view repository">
+        <div class="pcard-media"><span class="pcard-tag">Machine Learning</span><img src="assets/images/twitter-bots.jpg" alt="Detecting malicious bots on social media with machine learning" loading="lazy"></div>
+        <div class="pcard-body">
+          <h3>Detecting Malicious Twitter Bots Using ML</h3>
+          <p>Logistic Regression model identifying fake Twitter accounts from behavioral features — preprocessing, feature engineering and evaluation on a Kaggle dataset, reaching ~74% classification accuracy.</p>
+          <div class="pcard-foot"><span class="pcard-stack">Python · Scikit-learn · Logistic Regression · ~74% Acc</span><span class="pcard-link">GITHUB <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </div>
+      </a>
+
+      <!-- Vidya Mitra -->
+      <a class="pcard spot span3 reveal" data-tilt data-tilt-max="8" style="--d:.16s" data-href="repos.vidyaMitra" target="_blank" rel="noopener" aria-label="Vidya Mitra digital learning platform — view repository">
+        <div class="pcard-media"><span class="pcard-tag">EdTech · AI</span><img src="assets/images/vidyamitra.jpg" alt="Vidya Mitra digital learning platform classroom" loading="lazy"></div>
+        <div class="pcard-body">
+          <h3>Vidya Mitra — Digital Learning Platform</h3>
+          <p>A digital learning platform giving students easy access to organized educational resources — improving learning efficiency through a simple, user-friendly interface, structured content delivery and self-paced remote learning.</p>
+          <div class="pcard-foot"><span class="pcard-stack">Full-Stack · EdTech · Self-Paced Learning</span><span class="pcard-link">GITHUB <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ EDUCATION ═══════════════ -->
+<section id="education" class="section-centered" aria-label="Education">
+  <div class="container">
+    <p class="kicker reveal">05 — Education</p>
+    <h2 class="section-title reveal">Academic <em>trajectory.</em></h2>
+    <div class="edu-grid">
+      <div class="edu-row reveal" style="--d:.05s">
+        <div class="edu-years">2023 — Present</div>
+        <div class="edu-bar" aria-hidden="true"></div>
+        <div class="edu-body"><h3>B.Tech — Computer Science &amp; Engineering (AI &amp; ML)<span class="edu-badge">In Progress</span></h3><p class="edu-school">Siddhartha Institute of Engineering and Technology, Ibrahimpatnam</p></div>
+        <div class="edu-pct">87.9%<small>SCORE</small></div>
+      </div>
+      <div class="edu-row reveal" style="--d:.13s">
+        <div class="edu-years">2021 — 2023</div>
+        <div class="edu-bar" aria-hidden="true"></div>
+        <div class="edu-body"><h3>Senior Secondary (XII)</h3><p class="edu-school">TMRS &amp; JC Khammam · Telangana State Board</p></div>
+        <div class="edu-pct">96.6%<small>SCORE</small></div>
+      </div>
+      <div class="edu-row reveal" style="--d:.21s">
+        <div class="edu-years">2020 — 2021</div>
+        <div class="edu-bar" aria-hidden="true"></div>
+        <div class="edu-body"><h3>Secondary (X)</h3><p class="edu-school">TMRS Khammam · Telangana State Board</p></div>
+        <div class="edu-pct">100%<small>PERFECT</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CERTIFICATIONS & ACHIEVEMENTS ═══════════════ -->
+<section id="certifications" aria-label="Certifications and achievements">
+  <div class="container">
+    <p class="kicker reveal">06 — Credentials</p>
+    <h2 class="section-title reveal">Certified &amp; <em>recognized.</em></h2>
+    <div class="split-2">
+      <div>
+        <p class="mini-heading reveal">Certifications</p>
+        <div class="cert-grid">
+          <div class="cert reveal" style="--d:.02s"><div class="cert-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div><div><h4>Data Analytics with Excel, Power BI &amp; Tableau</h4><p>Statistics, SQL querying and data visualization — built analytical dashboards in Excel, Power BI and Tableau.</p></div></div>
+          <div class="cert reveal" style="--d:.07s"><div class="cert-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 14l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></div><div><h4>Introduction to Generative AI</h4><p>Completed 06 Mar 2026 · 4 hours — generative AI foundations, real-world applications and the role of AI in creating text, images and digital content.</p></div></div>
+          <div class="cert reveal" style="--d:.12s"><div class="cert-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></div><div><h4>Data Science &amp; Analytics Essentials</h4><p>Fundamentals of data science with business applications — data-driven decision-making concepts, methodologies and analytical challenges.</p></div></div>
+          <div class="cert reveal" style="--d:.17s"><div class="cert-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5V12c0 1.66 3.58 3 8 3s8-1.34 8-3V5.5M4 12v6.5C4 20.16 7.58 21.5 12 21.5s8-1.34 8-3V12"/></svg></div><div><h4>SQL for Data Analysis</h4><p>Querying, managing and analyzing data — retrieval, filtering and aggregation techniques applied to generate actionable business insights.</p></div></div>
+          <div class="cert reveal" style="--d:.22s"><div class="cert-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="8" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8.2 7.2l7.6.6M7 8.2l3.6 7.6M17 10.2l-3.6 5.7"/></svg></div><div><h4>Machine Learning Foundations</h4><p>Core ML algorithms and computational thinking — supervised &amp; unsupervised paradigms, model building, evaluation and real-world applications.</p></div></div>
+          <div class="cert reveal" style="--d:.27s"><div class="cert-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="2.5"/><path d="M9 12h.01M15 12h.01M12 4v4M8 21h8"/></svg></div><div><h4>AI Fundamentals</h4><p>Essential AI concepts and practical relevance — a strong base for machine learning, data science and AI-driven problem-solving.</p></div></div>
+        </div>
+      </div>
+      <div>
+        <p class="mini-heading reveal">Achievements</p>
+        <div class="ach-stack">
+          <div class="ach reveal" style="--d:.06s"><svg class="ach-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.5 1.5 4.5 4 4.5M17 6h3a1 1 0 0 1 1 1c0 2.5-1.5 4.5-4 4.5"/></svg><h4>State-Level Math Olympiad</h4><p>Participant in the Mathematics Olympiad — reached the state level, demonstrating strong analytical and problem-solving ability.</p></div>
+          <div class="ach reveal" style="--d:.13s"><svg class="ach-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77 5.82 21l1.18-6.88-5-4.87 7.1-1.01z"/></svg><h4>Winner — State Essay Competition</h4><p>Won the State-Level Essay Writing Competition — recognized for clarity of thought, structure and persuasive writing.</p></div>
+          <div class="ach reveal" style="--d:.2s"><svg class="ach-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.8 17.2A2 2 0 0 0 6.7 20h10.6a2 2 0 0 0 1.9-2.8L14 9V3"/><path d="M7.5 14h9"/></svg><h4>Science Exhibitions &amp; Models</h4><p>Participant in science exhibitions and technical model presentations — hands-on curiosity translated into working demonstrations.</p></div>
+        </div>
+        <div class="ach reveal" style="--d:.26s;margin-top:.9rem;border-color:rgba(197,164,109,.25);background:linear-gradient(160deg,rgba(197,164,109,.06),rgba(255,255,255,.02))"><div class="mini-heading" style="margin-bottom:.4rem">The 1% Mindset</div><p style="font-size:.78rem;color:var(--text-soft);line-height:1.7">Prototype to production — Campus Circle’s marketplace, TrustShare’s security architecture, ProView AI’s interview loop — every build is owned end to end: design → architecture → code → ship. That is what separates engineered portfolios from templated ones.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section id="contact" aria-label="Contact">
+  <div class="container">
+    <p class="kicker reveal">07 — Get In Touch</p>
+    <div class="contact-wrap">
+      <div class="contact-left">
+        <h2 class="contact-title reveal">Let's build something<br><em>extraordinary.</em></h2>
+        <p class="contact-sub reveal" style="--d:.08s">Open to internships, full-time roles and collaborations in AI/ML, data analytics and full-stack AI products. My inbox is always open — I reply fast.</p>
+        <div class="contact-rows reveal" style="--d:.16s">
+          <a class="c-row" data-href="email" data-href-prefix="mailto:"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2.5 6l9.5 7 9.5-7"/></svg></span><span><span class="c-k">Email</span><span class="c-v" style="display:block"><span data-bind="email"></span></span></span></a>
+          <a class="c-row" data-href="phone" data-href-prefix="tel:"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 11.9a16 16 0 0 0 6 6l3.3-1.25a2 2 0 0 1 2.1.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span><span><span class="c-k">Phone</span><span class="c-v" style="display:block"><span data-bind="phoneDisplay"></span></span></span></a>
+          <div class="c-row"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span><span class="c-k">Location</span><span class="c-v" style="display:block"><span data-bind="location"></span></span></span></div>
+        </div>
+      </div>
+      <form class="form-card reveal" id="contact-form" style="--d:.14s" novalidate>
+        <!-- honeypot: real visitors never see/fill this; bots do -->
+        <div class="hp-field" aria-hidden="true"><label for="f-gotcha">Leave this blank</label><input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="new-password"></div>
+        <div class="form-grid">
+          <div class="field"><label for="f-name">Your Name</label><input id="f-name" name="name" type="text" placeholder="Your name" required maxlength="80" autocomplete="name"></div>
+          <div class="field"><label for="f-email">Your Email</label><input id="f-email" name="email" type="email" placeholder="you@company.com" required maxlength="120" autocomplete="email"></div>
+          <div class="field full"><label for="f-subject">Subject</label><input id="f-subject" name="subject" type="text" placeholder="Internship opportunity · Collaboration · Hello" maxlength="120"></div>
+          <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Tell me about the role, project or idea…" required maxlength="3000"></textarea></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg magnetic" style="width:100%;justify-content:center;margin-top:1rem">Send Message
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="foot-inner">
+    <p>© <span id="foot-year">2026</span> <b>Vamshi Angiraka</b> · Engineered with obsessive attention to detail.</p>
+    <span class="foot-mono">Designed × Built × Shipped — <span data-bind="locationShort"></span></span>
+  </div>
+</footer>
+
+<a id="backtop" href="#home" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 19V5m0 0l-6 6m6-6l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
